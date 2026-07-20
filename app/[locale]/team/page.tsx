@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from '@/app/hooks/useTranslation';
+import { getImageUrl } from '@/lib/supabase-images';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -14,139 +15,190 @@ if (typeof window !== 'undefined') {
 interface TeamMember {
   id: string;
   name: string;
-  roleKey: string;
-  memberKey: string;
+  role: string;
+  roleKey?: string;
+  memberKey?: string;
   image: string;
   color: string;
-  accent: string;
+  accent?: string;
+  size: 'small' | 'medium' | 'large'; // Para Bento Grid
+  objectPosition?: string; // Para controlar el posicionamiento de la imagen
 }
+
 
 const teamMembers: TeamMember[] = [
   {
     id: '1',
-    name: 'Jeli',
-    roleKey: 'communityManager',
-    memberKey: 'jeli',
-    image: '/muchachos/Jeli.webp',
-    color: 'from-cyan-500/20 to-sky-500/20',
-    accent: '#06b6d4',
+    name: 'Fabian',
+    role: 'Photographer',
+    image: '/muchachos/fabian.webp',
+    color: 'bg-amber-100',
+    size: 'medium',
+    objectPosition: 'left center',
   },
   {
     id: '2',
-    name: 'Dubi',
-    roleKey: 'projectCoordinator',
-    memberKey: 'dubraska',
-    image: '/muchachos/Dubraska.webp',
-    color: 'from-emerald-500/20 to-teal-500/20',
-    accent: '#10b981',
+    name: 'Manuel',
+    role: 'CEO',
+    image: '/muchachos/manuel.webp',
+    color: 'bg-blue-100',
+    size: 'small',
+    objectPosition: 'right center',
   },
   {
     id: '3',
-    name: 'Eli',
-    roleKey: 'projectCoordinator',
-    memberKey: 'ellie',
-    image: '/muchachos/Ellie.webp',
-    color: 'from-purple-500/20 to-violet-500/20',
-    accent: '#8b5cf6',
+    name: 'Eduardo',
+    role: 'Logistics',
+    image: '/muchachos/eduardo.webp',
+    color: 'bg-emerald-100',
+    size: 'small',
+  
   },
   {
     id: '4',
-    name: 'Angi',
-    roleKey: 'designer',
-    memberKey: 'angela',
-    image: '/muchachos/angela.webp',
-    color: 'from-slate-500/20 to-gray-500/20',
-    accent: '#920ab4',
+    name: 'Jorge',
+    role: 'CSO',
+    image: '/muchachos/jorge.webp',
+    color: 'bg-purple-100',
+    size: 'medium',
+  
   },
   {
     id: '5',
-    name: 'Manuel',
-    roleKey: 'designer',
-    memberKey: 'manuel',
-    image: '/muchachos/Manuel.webp',
-    color: 'from-teal-500/20 to-emerald-500/20',
-    accent: '#14b8a6',
+    name: 'Enrique',
+    role: 'Full Stack Developer',
+    image: '/muchachos/enrique.webp',
+    color: 'bg-green-100',
+    size: 'small',
+    
   },
   {
     id: '6',
-    name: 'Julia',
-    roleKey: 'designer',
-    memberKey: 'juli',
-    image: '/muchachos/Julia.webp',
-    color: 'from-blue-500/20 to-cyan-500/20',
-    accent: '#3b82f6',
+    name: 'Erika',
+    role: 'Project Manager',
+    image: '/muchachos/erika.webp',
+    color: 'bg-red-100',
+    size: 'large',
   },
   {
     id: '7',
     name: 'Carlitos',
-    roleKey: 'designer',
-    memberKey: 'carlitos',
-    image: '/muchachos/Carlitos.webp',
-    color: 'from-indigo-500/20 to-blue-500/20',
-    accent: '#e6bbff',
+    role: 'Designer',
+    image: '/muchachos/carlitos.webp',
+    color: 'bg-indigo-100',
+    size: 'small',
   },
   {
     id: '8',
-    name: 'Maria',
-    roleKey: 'designer',
-    memberKey: 'maria',
-    image: '/muchachos/Maria.webp',
-    color: 'from-rose-500/20 to-pink-500/20',
-    accent: '#f43f5e',
+    name: 'Jeli',
+    role: 'Community Manager',
+    image: getImageUrl('others', 'jeli.webp'),
+    color: 'bg-cyan-100',
+    size: 'small',
   },
   {
     id: '9',
-    name: 'Victor',
-    roleKey: 'photographer',
-    memberKey: 'victor',
-    image: '/muchachos/Victor.webp',
-    color: 'from-violet-500/20 to-purple-500/20',
-    accent: '#8b5cf6',
+    name: 'Eli',
+    role: 'Project-Coordinator',
+    image: '/muchachos/ellie.webp',
+    color: 'bg-red-100',
+    size: 'small',
   },
   {
     id: '10',
-    name: 'Fabian',
-    roleKey: 'photographer',
-    memberKey: 'fabian',
-    image: '/muchachos/fabian.webp',
-    color: 'from-amber-500/20 to-orange-500/20',
-    accent: '#f59e0b',
+    name: 'Manuel',
+    role: 'Designer',
+    image: '/muchachos/manuel.webp',
+    color: 'bg-teal-100',
+    size: 'medium',
   },
   {
     id: '11',
-    name: 'Mavi',
-    roleKey: 'communityManager',
-    memberKey: 'mavi',
-    image: '/muchachos/Mavi.webp',
-    color: 'from-amber-500/20 to-yellow-500/20',
-    accent: '#eab308',
+    name: 'Maria',
+    role: 'Designer',
+    image: getImageUrl('others', 'maria.webp'),
+    color: 'bg-rose-100',
+    size: 'small',
   },
   {
     id: '12',
-    name: 'Enrique',
-    roleKey: 'fullstackDeveloper',
-    memberKey: 'enrique',
-    image: '/muchachos/Enrique.webp',
-    color: 'from-green-500/20 to-emerald-500/20',
-    accent: '#22c55e',
+    name: 'Mavi',
+    role: 'Community Manager',
+    image: '/muchachos/mavi.webp',
+    color: 'bg-amber-100',
+    size: 'small',
   },
   {
     id: '13',
-    name: 'Luis Felipe',
-    roleKey: 'videoEditor',
-    memberKey: 'luisFelipe',
-    image: '', // Pendiente de foto
-    color: 'from-red-500/20 to-orange-500/20',
-    accent: '#ef4444',
+    name: 'Victor',
+    role: 'Photographer',
+    image: '/muchachos/victor.webp',
+    color: 'bg-violet-100',
+    size: 'small',
   },
   {
     id: '14',
-    name: 'Manuel',
-    roleKey: 'coFounder',
-    memberKey: 'manuelPadre',
-    image: '/muchachos/MANUEL PADRE.png',
-    color: 'from-neutral-500/20 to-stone-500/20',
-    accent: '#737373',
+    name: 'Mariangel',
+    role: 'Administration and RRHH',
+    image: getImageUrl('others', 'mariangel.webp'),
+    color: 'bg-fuchsia-100',
+    size: 'small',
+  },
+  {
+    id: '15',
+    name: 'Angela',
+    role: 'Designer',
+    image: '/muchachos/angela.webp',
+    color: 'bg-slate-100',
+    size: 'small',
+  },
+  {
+    id: '16',
+    name: 'Antonio',
+    role: 'Designer',
+    image: getImageUrl('others', 'antonio.webp'),
+    color: 'bg-orange-100',
+    size: 'small',
+  },
+  {
+    id: '17',
+    name: 'Dani',
+    role: 'Community Manager',
+    image: '/muchachos/dani.webp',
+    color: 'bg-gray-100',
+    size: 'small',
+  },
+  {
+    id: '18',
+    name: 'Julia',
+    role: 'Designer',
+    image: '/muchachos/julia.webp',
+    color: 'bg-neutral-100',
+    size: 'small',
+  },
+  {
+    id: '19',
+    name: 'Luis Felipe',
+    role: 'Editor',
+    image: '/muchachos/luisfelipe.webp',
+    color: 'bg-zinc-100',
+    size: 'small',
+  },
+  {
+    id: '20',
+    name: 'Nicola',
+    role: 'Designer',
+    image: getImageUrl('others', 'nicola.webp'),
+    color: 'bg-stone-100',
+    size: 'small',
+  },
+  {
+    id: '21',
+    name: 'Wilder',
+    role: 'Designer UI/UX',
+    image: '/muchachos/willder.webp',
+    color: 'bg-lime-100',
+    size: 'small',
   },
 ];
 
@@ -280,7 +332,7 @@ const CreativeTeamCard = ({
         className={`w-full md:w-1/2 ${isEven ? 'md:text-left' : 'md:text-right'} text-center`}
       >
         {/* Nombre grande */}
-        <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-black font-helvetica tracking-tight mb-4 leading-none">
+        <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-black font-helvetica tracking-tight mb-4 leading-none normal-case">
           {member.name}
         </h2>
         

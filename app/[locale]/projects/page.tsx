@@ -20,32 +20,46 @@ const FeaturedWork = dynamic(() => import('../../components/FeaturedWork'), {
 const projects = [
   {
     id: '1',
-    title: 'Auge',
+    title: 'AUGE',
     category: 'branding • design • strategy',
-    imageUrl: getImageUrl('auge', 'auge-26.jpg'),
+    imageUrl: getImageUrl('auge', 'auge-26.webp'),
     href: '/projects/auge',
   },
   {
     id: '2',
-    title: 'Leap',
+    title: 'LEAP4HUMANITY',
     category: 'design • development • innovation',
-    imageUrl: getImageUrl('L4h', 'Mesa de trabajo 54.png'),
+    imageUrl: getImageUrl('L4h', 'banner leap.webp'),
     href: '/projects/leap',
   },
   {
     id: '3',
-    title: 'Leble',
+    title: 'LE BLÉ',
     category: 'web • design • development',
-    imageUrl: getImageUrl('leble', 'leble-01.jpg'),
+    imageUrl: getImageUrl('leble', 'portada leble.webp'),
     href: '/projects/leble',
   },
   {
     id: '4',
     title: 'LGM',
     category: 'strategy • design • branding',
-    imageUrl: getImageUrl('lgm', 'LGM-01.jpg'),
+    imageUrl: getImageUrl('lgm', 'portadalgm.webp'),
     href: '/projects/lgm',
   },
+    {
+     id: '5',
+     title: 'EL MAIZAL',
+     category: 'strategy • design • branding',
+     imageUrl: getImageUrl('maizal', 'arepa de pernil.webp'),
+     href: '/projects/elmaizal',
+   },
+   {
+     id: '6',
+     title: 'ATYPICAL',
+     category: 'strategy • design • branding',
+     imageUrl: getImageUrl('others', 'ATY portada.webp'),
+     href: '/projects/atypical',
+   },
   // {
   //   id: '5',
   //   title: 'Enfoque',
@@ -129,7 +143,8 @@ export default function ProjectsPage() {
         <div className="flex items-center justify-between mt-16">
           <h1 
             ref={titleRef}
-            className="text-[120px] md:text-[180px] lg:text-[240px] font-bold leading-none tracking-tight text-black font-helvetica overflow-hidden"
+            className="text-[60px] sm:text-[120px] md:text-[180px] lg:text-[240px] font-bold leading-none tracking-tight text-black font-helvetica overflow-hidden"
+            style={{ wordBreak: 'keep-all', overflowWrap: 'normal' }}
           >
             {t('projects.title')}
           </h1>
@@ -137,9 +152,9 @@ export default function ProjectsPage() {
           {/* Número y flecha a la derecha */}
           <div ref={numberRef} className="flex flex-col items-end gap-4">
             <span className="text-6xl md:text-7xl lg:text-8xl font-light text-black font-helvetica">
-              {projects.length}
+              {projects.length}+
             </span>
-            <svg 
+            {/* <svg 
               width="60" 
               height="60" 
               viewBox="0 0 60 60" 
@@ -153,7 +168,7 @@ export default function ProjectsPage() {
                 strokeLinecap="round" 
                 strokeLinejoin="round"
               />
-            </svg>
+            </svg> */}
           </div>
         </div>
       </section>

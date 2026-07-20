@@ -7,23 +7,26 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/app/hooks/useTranslation';
 import { getImageUrl } from '@/lib/supabase-images';
+import ContactFooterSection from '@/app/components/ContactFooterSection';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-// Keys de servicios para traducciones (Video & Photography combinados en visualProduction)
-const serviceKeys = ['branding', 'visualProduction', 'socialMedia', 'design', 'development'] as const;
-const serviceColors = ['#233a28', '#4a4a4a', '#8b4513', '#1a1a1a', '#2d4a87'];
+// Categorías de servicios
+const categoryKeys = ['offline', 'online', 'eventos', 'estrategia'] as const;
+const categoryColors = ['#233a28', '#4a4a4a', '#8b4513', '#1a1a1a'];
 
-interface ServiceCardProps {
-  serviceKey: string;
+interface CategoryCardProps {
+  categoryKey: string;
   index: number;
   color: string;
   t: (key: string) => string;
+  locale: string;
+  router: ReturnType<typeof useRouter>;
 }
 
-const ServiceCard = ({ serviceKey, index, color, t }: ServiceCardProps) => {
+const CategoryCard = ({ categoryKey, index, color, t, locale, router }: CategoryCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -31,7 +34,6 @@ const ServiceCard = ({ serviceKey, index, color, t }: ServiceCardProps) => {
     const card = cardRef.current;
     if (!card) return;
 
-    // Animación simple sin ScrollTrigger para evitar problemas
     const timer = setTimeout(() => {
       gsap.fromTo(card, 
         { opacity: 0, y: 30 },
@@ -56,68 +58,44 @@ const ServiceCard = ({ serviceKey, index, color, t }: ServiceCardProps) => {
     setIsHovered(false);
   };
 
-  // Obtener features como array
-  const features: string[] = [];
-  for (let i = 0; i < 5; i++) {
-    const feature = t(`servicesPage.services.${serviceKey}.features.${i}`);
-    if (feature && !feature.includes('servicesPage.services')) {
-      features.push(feature);
-    }
-  }
+  const handleClick = () => {
+    router.push(`/${locale}/services/${categoryKey}`);
+  };
 
   return (
     <div
       ref={cardRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onClick={handleClick}
       className="group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer transition-all duration-500"
       style={{ backgroundColor: isHovered ? color : '#ffffff' }}
     >
       <div className="p-5 sm:p-6 md:p-10 lg:p-14">
-        {/* Number */}
         <span 
-          className={`text-xs sm:text-sm font-mono mb-3 sm:mb-4 md:mb-6 block transition-colors duration-500 ${
+          className={`text-sm sm:text-sm font-mono mb-3 sm:mb-4 md:mb-6 block transition-colors duration-500 ${
             isHovered ? 'text-white/50' : 'text-black/40'
           }`}
         >
           {String(index + 1).padStart(2, '0')}
         </span>
 
-        {/* Title */}
         <h3 
           className={`text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 md:mb-6 font-helvetica transition-colors duration-500 ${
             isHovered ? 'text-white' : 'text-black'
           }`}
         >
-          {t(`servicesPage.services.${serviceKey}.title`)}
+          {t(`servicesPage.categories.${categoryKey}.title`)}
         </h3>
 
-        {/* Description */}
         <p 
-          className={`text-xs sm:text-sm md:text-base lg:text-lg mb-4 sm:mb-6 md:mb-8 font-light font-helvetica leading-relaxed transition-colors duration-500 ${
+          className={`text-sm sm:text-sm md:text-base lg:text-lg mb-4 sm:mb-6 md:mb-8 font-light font-helvetica leading-relaxed transition-colors duration-500 ${
             isHovered ? 'text-white/80' : 'text-black/60'
           }`}
         >
-          {t(`servicesPage.services.${serviceKey}.description`)}
+          {t(`servicesPage.categories.${categoryKey}.subtitle`)}
         </p>
 
-        {/* Features - Ocultos en móvil muy pequeño */}
-        <div className="hidden sm:flex flex-wrap gap-2">
-          {features.slice(0, 4).map((feature, idx) => (
-            <span
-              key={idx}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-500 ${
-                isHovered 
-                  ? 'bg-white/20 text-white' 
-                  : 'bg-black/5 text-black/70'
-              }`}
-            >
-              {feature}
-            </span>
-          ))}
-        </div>
-
-        {/* Arrow - Solo en desktop */}
         <div 
           className={`hidden md:block absolute bottom-8 right-8 lg:bottom-12 lg:right-12 transition-all duration-500 ${
             isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
@@ -242,7 +220,7 @@ export default function ServicesPage() {
         <div className="mt-8 sm:mt-20">
           <h1 
             ref={titleRef}
-            className="font-bold leading-[0.9] tracking-tight text-black font-helvetica whitespace-nowrap"
+            className="font-bold leading-[0.9] tracking-tight text-black font-helvetica whitespace-nowrap py-2"
             style={{ fontSize: 'clamp(3rem, 18vw, 14rem)' }}
           >
             {t('servicesPage.title')}
@@ -256,17 +234,19 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* Categories Grid */}
       <section className="py-8 sm:py-12 md:py-20 px-3 sm:px-4 md:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6">
-            {serviceKeys.map((key, index) => (
-              <ServiceCard 
+            {categoryKeys.map((key, index) => (
+              <CategoryCard 
                 key={key} 
-                serviceKey={key} 
+                categoryKey={key} 
                 index={index} 
-                color={serviceColors[index]}
+                color={categoryColors[index]}
                 t={t}
+                locale={locale}
+                router={router}
               />
             ))}
           </div>
@@ -286,7 +266,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {['discovery', 'strategy', 'creation', 'delivery'].map((key, idx) => (
               <div key={key} data-step className="relative">
-                <span className="text-4xl sm:text-5xl md:text-7xl font-bold text-white/10 font-helvetica">
+                <span className="text-4xl sm:text-5xl md:text-7xl font-bold text-white/40 font-helvetica">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-lg sm:text-xl md:text-2xl font-bold mt-3 sm:mt-4 mb-2 sm:mb-3 font-helvetica">
@@ -304,19 +284,20 @@ export default function ServicesPage() {
       {/* Why Choose Us */}
       <section 
         className="py-16 md:py-24 lg:py-32 px-4 sm:px-6 md:px-12 lg:px-16 relative overflow-hidden"
-        style={{
-          backgroundImage: `url(${pielDeJirafaUrl})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
       >
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundColor: 'white',
+          }}
+        />
         <div className="absolute inset-0 bg-black/5" />
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="max-w-7xl mx-auto relative z-40">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black font-helvetica">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#233a28] font-helvetica">
               {t('servicesPage.whyTitle')}
             </h2>
-            <div className="w-16 sm:w-24 h-1 bg-[#233a28] mt-4 md:mt-0" />
+          
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
@@ -326,7 +307,7 @@ export default function ServicesPage() {
                 className="group relative bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl hover:bg-[#233a28] transition-all duration-500 border border-black/5"
               >
                 <div className="flex items-start justify-between mb-4 sm:mb-6 md:mb-8">
-                  <span className="text-4xl sm:text-5xl md:text-6xl font-bold text-black/10 group-hover:text-white/20 font-helvetica transition-colors duration-500">
+                  <span className="text-4xl sm:text-5xl md:text-6xl font-bold text-black/20 group-hover:text-white/20 font-helvetica transition-colors duration-500">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <svg 
@@ -351,7 +332,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 lg:py-32 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#233a28]">
+      {/* <section className="py-16 md:py-24 lg:py-32 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#233a28]">
         <div ref={ctaRef} className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 sm:mb-8 font-helvetica">
             {t('servicesPage.ctaTitle')}
@@ -374,7 +355,8 @@ export default function ServicesPage() {
             </button>
           </div>
         </div>
-      </section>
+      </section> */}
+      <ContactFooterSection />
     </main>
   );
 }
